@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="icon" href="icon-192.png"/><link rel="apple-touch-icon" href="icon-192.png"/>
+<meta name="theme-color" content="#0e1222"/>
+<title>Game of Life — All Features (Skin)</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="titlebar">
+      <div class="iconbtn" id="openMenu">☰</div>
+      <div style="font-weight:800">Today</div>
+      <div class="iconbtn" id="openSettings">⚙️</div>
+    </div>
+    <div class="week" id="weekBar"></div>
+  </div>
+
+  <div class="hero"><div class="caption badge" id="heroCaption">All Day</div></div>
+  <div class="segment">
+    <div class="seg active" data-period="all">All Day</div>
+    <div class="seg" data-period="morning">Morning</div>
+    <div class="seg" data-period="afternoon">Afternoon</div>
+    <div class="seg" data-period="evening">Evening</div>
+  </div>
+
+  <div class="sectionTitle">Anytime</div>
+  <div id="taskList" class="cards"></div>
+
+</div>
+
+<div class="fab" id="addBtn">+</div>
+
+<div class="bottomTabs">
+  <div class="tab active" data-view="today">Today</div>
+  <div class="tab" data-view="challenges">Challenges</div>
+  <div class="tab" data-view="stats">Stats</div>
+  <div class="tab" data-view="explore">Explore</div>
+  <div class="tab" data-view="profile">Profile</div>
+</div>
+
+<!-- Drawer -->
+<div class="drawer" id="drawer">
+  <div class="panel">
+    <div class="menuItem" data-open="templates">Templates</div>
+    <div class="menuItem" data-open="titles">Titles</div>
+    <div class="menuItem" data-open="skills">Skills</div>
+    <div class="menuItem" data-open="rewards">Rewards</div>
+    <div class="menuItem" data-open="insights">Insights</div>
+    <div class="menuItem" data-open="settings">Settings</div>
+    <div class="menuItem" data-open="share">Share</div>
+    <div class="menuItem" id="closeDrawer">Close</div>
+  </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal" id="taskModal">
+  <div class="sheet">
+    <div style="font-weight:700;margin-bottom:6px" id="taskModalTitle">Add Task</div>
+    <div class="row">
+      <input class="input" id="tName" placeholder="Task name"/>
+      <select id="tType" class="input">
+        <option value="times">Times per day</option>
+        <option value="minutes">Minutes per day</option>
+        <option value="hours">Hours per day</option>
+      </select>
+      <input class="input" id="tTarget" type="number" placeholder="Target (e.g., 1)"/>
+    </div>
+    <div class="row">
+      <label class="small"><input type="checkbox" id="timeMorning"/> Morning</label>
+      <label class="small"><input type="checkbox" id="timeAfternoon"/> Afternoon</label>
+      <label class="small"><input type="checkbox" id="timeEvening"/> Evening</label>
+    </div>
+    <div class="row">
+      <input class="input" id="tBase" type="number" placeholder="Base XP (e.g., 50)"/>
+      <label class="small"><input type="checkbox" id="tMandatory"/> Mandatory</label>
+    </div>
+    <div class="row">
+      <button class="button" id="saveTaskBtn">Save</button>
+      <button class="button" id="cancelTaskBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Other Views (simple placeholders wired to state) -->
+<div id="dynamicViews" class="hide"></div>
+
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js')}</script>
+</body></html>
